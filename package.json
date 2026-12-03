@@ -6,10 +6,11 @@
     "node": ">=24.2"
   },
   "scripts": {
+    "new": "node scripts/new.ts",
     "day": "sh -c 'node \"$(printf %02d \"$1\")/index.ts\"' --",
     "dev": "sh -c 'node --watch \"$(printf %02d \"$1\")/index.ts\"' --",
-    "test": "sh -c 'node --test ${1:+\"$(printf %02d \"$1\")/*.test.ts\"}' --",
-    "test:watch": "sh -c 'node --test --watch ${1:+\"$(printf %02d \"$1\")/*.test.ts\"}' --",
+    "test": "sh -c 'node --test ${2:+--test-name-pattern=\"$2\"} ${1:+\"$(printf %02d \"$1\")/*.test.ts\"}' --",
+    "test:watch": "sh -c 'node --test --watch ${2:+--test-name-pattern=\"$2\"} ${1:+\"$(printf %02d \"$1\")/*.test.ts\"}' --",
     "typecheck": "tsc",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
