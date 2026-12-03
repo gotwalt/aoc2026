@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 const steps = "roygbv";
 
 const measure = (program: string): number => {
@@ -12,13 +14,6 @@ const measure = (program: string): number => {
     return (current_steps.indexOf(current) || len) + acc;
   }, 0);
 };
-
-// for (const [p, want] of [["obbvb", 16], ["roygbv", 11], ["vbgyor", 30], ["vvvvvv", 35]] as const) {
-//   console.log(p, measure(p), want);
-// }
-
-const source_program =
-  "yyyrggroovgrgoryryvrvoogryyyvygrvrrgyrvyrgroggroggyvgryvvgyvogrgorgoroogggryrovryyooroyrvrvoyyoyvygvrryoyvorygggrryorogoyvogrrggyvoyovvrgogyyogrgrrrrogvrrrrrgyyoryrrygvggrrrroyrgrygororvggoygrvrgrryyryvyggrgrrrgrgorrvrggorryroogyyygyoyryvrgrgrrryrryryyogogovogoggrrryvrovroyyyrrvrrryyrrrvgggroogyyyrogvgyrogrggoygrovyvrygyrvoyroogvgorvvrorggvrvvvgrggggroyvogygvgoggvrogogyooyorrgyygyoooggrgryoygrgvrrrrryrryroogryovyovryrorooyrorygyvorgovyryvrgryrygryrrygoygorororrryvoovrryoryggrgrvyyrrrgvrrororgvgrgrroryoyygryrorrgooogyyoogoroygygyyyrgoyyogrrrvoyorrogogrggoygrrrvgoyvoyrggryrovvgoorgryorvgrgvroogorggrrovyrryyvrrryvrgggggorryyrggrgrorogrggogygvyrrrggoyryogoyygovrrvgyrvvrrrgryggyyrgrrrggrrgrvrvyrvyrrvrgygrrygrooyvyoovvyyrorrggogrgrorrvyrrroyoggyorrygoogorvgorrvgyvoggroyogrrovgrgoogrrovvogovvyryvyggyoygoyyvvvyvryvoyyyryyrrgrgryvoorrvyrvrggryogygrroygogyvrrrrooyoyrroryyoroorgvgogrrygyorovvoygoggrgoyygyyoorvryyvrgrggvorrgryoooyoygryyovrgoryyyvryrygyyroygoyovvrrgrygyygogrroo";
 
 const stepDistanceFrom = (step: string, start: string) => {
   const start_index = steps.indexOf(start);
@@ -64,20 +59,15 @@ const rearrangeForMax = (program: string): string => {
   return out.join("");
 };
 
-const tests = [
-  ["rybryb", 32],
-  ["vrvbvg", 33],
-  ["groovyyoyo", 55],
-  ["roygbvroygbvroygbv", 103],
-];
+export const part1 = (input: string) => measure(input);
 
-for (const [p, want] of tests) {
-  console.log(
-    p,
-    rearrangeForMax(p as string),
-    want,
-    measure(rearrangeForMax(p as string)),
-  );
+export const part2 = (input: string) => measure(rearrangeForMax(input));
+
+if (import.meta.main) {
+  const input = readFileSync(
+    new URL("./input.txt", import.meta.url),
+    "utf8",
+  ).trim();
+  console.log("part 1:", part1(input));
+  console.log("part 2:", part2(input));
 }
-
-console.log(measure(rearrangeForMax(source_program)));

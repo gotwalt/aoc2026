@@ -1,0 +1,27 @@
+{
+  "name": "aoc2026",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "day": "sh -c 'node \"$(printf %02d \"$1\")/index.ts\"' --",
+    "dev": "sh -c 'node --watch \"$(printf %02d \"$1\")/index.ts\"' --",
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "typecheck": "tsc",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "lint-staged": {
+    "*": "prettier --write --ignore-unknown"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2"
+  }
+}
