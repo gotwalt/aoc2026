@@ -8,8 +8,8 @@
   "scripts": {
     "day": "sh -c 'node \"$(printf %02d \"$1\")/index.ts\"' --",
     "dev": "sh -c 'node --watch \"$(printf %02d \"$1\")/index.ts\"' --",
-    "test": "node --test",
-    "test:watch": "node --test --watch",
+    "test": "sh -c 'node --test ${1:+\"$(printf %02d \"$1\")/*.test.ts\"}' --",
+    "test:watch": "sh -c 'node --test --watch ${1:+\"$(printf %02d \"$1\")/*.test.ts\"}' --",
     "typecheck": "tsc",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

@@ -1,62 +1,42 @@
 import { readFileSync } from "node:fs";
 
 const steps = "roygbv";
+const len = steps.length;
 
-const measure = (program: string): number => {
-  const len = steps.length;
-  return program.split("").reduce((acc, current, idx, arr) => {
-    let current_steps = steps;
-    if (idx > 0) {
-      const cur_idx = steps.indexOf(arr[idx - 1]);
-      const offset = ((cur_idx % len) + len) % len;
-      current_steps = steps.slice(offset) + steps.slice(0, offset);
-    }
-    return (current_steps.indexOf(current) || len) + acc;
-  }, 0);
-};
+const stepDistanceFrom = (step: string, start: string) =>
+  (steps.indexOf(step) - steps.indexOf(start) + len) % len || len;
 
-const stepDistanceFrom = (step: string, start: string) => {
-  const start_index = steps.indexOf(start);
-  const len = steps.length;
-  const offset = ((start_index % len) + len) % len;
-  const current_steps = steps.slice(offset) + steps.slice(0, offset);
-  return current_steps.indexOf(step) || len;
-};
+const measure = (program: string): number =>
+  [...program].reduce(
+    (acc, current, idx, arr) =>
+      acc + stepDistanceFrom(current, arr[idx - 1] ?? steps[0]),
+    0,
+  );
 
-const getOptimalStepFrom = (program: string, start: string) =>
-  Object.entries(
-    [...new Set(program.split(""))].reduce(
-      (acc, curr) => {
-        acc[curr] = stepDistanceFrom(curr, start);
-        return acc;
-      },
-      {} as Record<string, number>,
-    ),
-  ).sort(([, a], [, b]) => b - a)[0][0];
+const getOptimalStepFrom = (available: string[], start: string) =>
+  available.reduce((acc, current) =>
+    stepDistanceFrom(current, start) > stepDistanceFrom(acc, start)
+      ? current
+      : acc,
+  );
 
 const rearrangeForMax = (program: string): string => {
-  let moves = program.split("").reduce(
-    (acc, current) => {
-      acc[current] = (acc[current] || 0) + 1;
+  const counts = [...program].reduce(
+    (acc, step) => {
+      acc[step] = (acc[step] || 0) + 1;
       return acc;
     },
     {} as Record<string, number>,
   );
 
-  let current = "r";
-  let out = [];
-  while (Object.entries(moves).length) {
-    let nextMove = getOptimalStepFrom(Object.keys(moves).join(""), current);
-    if (moves[nextMove] == 1) {
-      delete moves[nextMove];
-    } else {
-      moves[nextMove] -= 1;
-    }
-    current = nextMove;
-    out.push(nextMove);
+  let current = steps[0];
+  let out = "";
+  while (Object.keys(counts).length) {
+    current = getOptimalStepFrom(Object.keys(counts), current);
+    out += current.repeat(counts[current]);
+    delete counts[current];
   }
-
-  return out.join("");
+  return out;
 };
 
 export const part1 = (input: string) => measure(input);
