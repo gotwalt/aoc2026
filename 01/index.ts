@@ -3,10 +3,8 @@ import { readFileSync } from "node:fs";
 const parse = (input: string) =>
   input.split("\n").map((f) => parseInt(f.trim()));
 
-export const part1 = (input: string) => {
-  let x = parse(input);
-
-  let y = x.reduce(
+const getEntriesWithCounts = (input: string) =>
+  parse(input).reduce(
     (prev, current) => {
       prev[current] = (prev[current] || 0) + 1;
       return prev;
@@ -14,30 +12,22 @@ export const part1 = (input: string) => {
     {} as Record<number, number>,
   );
 
-  return Object.entries(y)
-    .sort(([, a], [, b]) => b - a)
-    .slice(0, 3)
+const parseEntriesFilterAndSort = (
+  input: string,
+  comparator: (a: number, b: number) => number,
+  limit: number,
+) =>
+  Object.entries(getEntriesWithCounts(input))
+    .sort(([, a], [, b]) => comparator(a, b))
+    .slice(0, limit)
     .map(([k]) => parseInt(k))
     .reduce((prev, current) => prev * current, 1);
-};
 
-export const part2 = (input: string) => {
-  let x = parse(input);
+export const part1 = (input: string) =>
+  parseEntriesFilterAndSort(input, (a, b) => b - a, 3);
 
-  let y = x.reduce(
-    (prev, current) => {
-      prev[current] = (prev[current] || 0) + 1;
-      return prev;
-    },
-    {} as Record<number, number>,
-  );
-
-  return Object.entries(y)
-    .sort(([, a], [, b]) => a - b)
-    .slice(0, 3)
-    .map(([k]) => parseInt(k))
-    .reduce((prev, current) => prev * current, 1);
-};
+export const part2 = (input: string) =>
+  parseEntriesFilterAndSort(input, (a, b) => a - b, 3);
 
 if (import.meta.main) {
   const input = readFileSync(
