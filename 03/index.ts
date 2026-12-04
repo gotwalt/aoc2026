@@ -37,28 +37,27 @@ export const part1 = (input: string) => {
 
 export const part2 = (input: string) => {
   const lines = parse(input);
-  const trees = lines.flat();
   const width = lines[0].length;
   const height = lines.length;
   let result = 0;
-
   for (let pos = 0; pos < width * height; pos++) {
     const x1 = pos % width;
     const y1 = Math.floor(pos / width);
-
-    if (trees[pos]) {
+    // if there's a tree at [x1, y1]
+    if (lines[y1][x1]) {
       for (let x2 = x1; x2 < width; x2++) {
         for (let y2 = y1 + 1; y2 < height; y2++) {
-          // reject the first move
           if (lines[y2][x2]) {
-            // if there's a tree in x2y2
+            // if there's a tree at [x2, y2]
             const x_offset = x2 - x1;
             const y_offset = y2 - y1;
 
+            // compute [x3, y3]
             const x3 = x1 - y_offset;
             const y3 = y1 + x_offset;
 
             if (lines[y3] && lines[y3][x3]) {
+              // if there's a tree, complete the check
               const x4 = x2 - y_offset;
               const y4 = y2 + x_offset;
               if (lines[y4] && lines[y4][x4]) {
